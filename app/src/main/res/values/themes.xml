@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MyApp2" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Mudando 'q' para '29' para evitar erro de conversão do Android Studio -->
+        <item name="android:forceDarkAllowed" xmlns:tools="http://schemas.android.com/tools" tools:targetApi="29">false</item>
+    </style>
+</resources>
