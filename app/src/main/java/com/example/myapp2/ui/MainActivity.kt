@@ -1,4 +1,4 @@
-package com.example.myapp2
+package com.example.myapp2.ui
 
 import android.content.Intent
 import android.os.Bundle
@@ -22,6 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.myapp2.R
 import com.example.myapp2.ui.theme.MyApp2Theme
 
 class MainActivity : ComponentActivity() {
@@ -123,7 +124,10 @@ fun MainComposable() {
 
             // Botão CADASTRAR-SE - Texto travado em Laranja
             Button(
-                onClick = { /* Lógica de cadastro */ },
+                onClick = { 
+                    val intent = Intent(context, RegisterActivity::class.java)
+                    context.startActivity(intent)
+                },
                 modifier = Modifier
                     .fillMaxWidth(0.85f)
                     .height(56.dp),

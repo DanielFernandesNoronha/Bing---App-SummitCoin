@@ -1,4 +1,4 @@
-package com.example.myapp2
+package com.example.myapp2.ui
 
 import android.app.Activity
 import android.content.Intent
@@ -32,6 +32,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapp2.ui.theme.MyApp2Theme
+import com.example.myapp2.repository.user.UserRepository
+import android.widget.Toast
 
 class LoginActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -53,6 +55,7 @@ class LoginActivity : ComponentActivity() {
 @Composable
 fun LoginCompose() {
     val context = LocalContext.current
+    val userRepository = UserRepository.getInstance(context)
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
@@ -179,8 +182,17 @@ fun LoginCompose() {
 
                     Button(
                         onClick = {
-                            val intent = Intent(context, HomeActivity::class.java)
-                            context.startActivity(intent)
+                            val usuarioLogado = userRepository.Login(username, password)
+                            if (usuarioLogado != null) {
+                                UserRepository.currentUser = usuarioLogado
+
+                                val intent = Intent(context, HomeActivity::class.java)
+                                context.startActivity(intent)
+
+                            } else {
+                                // ERRO! Mostra um pop-up
+                                Toast.makeText(context, "E-mail ou senha incorretos!", Toast.LENGTH_SHORT).show()
+                            }
                         },
                         modifier = Modifier.fillMaxWidth().height(56.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = bitcoinOrange),
@@ -204,7 +216,10 @@ fun LoginCompose() {
 
                     Row {
                         Text("Não tem uma conta? ", color = Color.DarkGray)
-                        Text("Cadastre-se", color = bitcoinOrange, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { })
+                        Text("Cadastre-se", color = bitcoinOrange, fontWeight = FontWeight.Bold, modifier = Modifier.clickable {
+                            val intent = Intent(context, RegisterActivity::class.java)
+                            context.startActivity(intent)
+                        })
                     }
                 }
             }
